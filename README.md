@@ -66,10 +66,3 @@ pack (Bethesda Softworks). "Western stand-off" is by
 sound is by
 [freesound_community](https://pixabay.com/users/freesound_community-46691455/),
 both from Pixabay. The caps sound is from the Caravan holotape.
-
-### License
-
-This game is licensed under the MIT License. See the [LICENSE](LICENSE) file for
-more information.
-
-`SPDX-License-Identifier: MIT`
