@@ -48,9 +48,10 @@ explain everything in the game.
 - A trail cannot be saved: leaving ends the run. The top 10 scores are kept in
   the Hall of Zion, and after a run you can send your score to the online
   scoreboard with your phone (a QR code).
-- The game lives in `USER/ZION_TRAIL/`. Screens are read from the card as you
-  reach them, so one can take a moment to appear the first time. If the game
-  does not start, `USER/ZION_TRAIL/BOOT.LOG` says where it stopped.
+- The game lives in `USER/ZION_TRAIL/`, with every file directly in that
+  folder. Screens are read from the card as you reach them, so one can take a
+  moment to appear the first time. If the game cannot start, the screen says
+  why. It writes no log files.
 
 ### Credits
 
