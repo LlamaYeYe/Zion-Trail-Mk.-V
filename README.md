@@ -1,4 +1,4 @@
-# Zion Trail
+# Zion Trail v1.0.0
 
 ### Info
 
