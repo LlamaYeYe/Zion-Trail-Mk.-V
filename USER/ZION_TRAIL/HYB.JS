@@ -1,4 +1,4 @@
-(function(go,D,B,G){
+s=function(go,D,B,G){
 if(go.f(5,E.getAddressOf(go.P,true),0)!=0x5a544303)return'off: ZNAT.BIN is not the hybrid one';
 const F=E.openFile(D+'ZTC.PAK','r');
 if(F.read(4)!='ZTC1'){F.close();return'off: no ZTC.PAK'}
@@ -18,4 +18,4 @@ G.drawImage=function(o,x,y){if(o.p){if(go.A(o,x,y)<0&&go.K&&o.n)od.call(this,go.
 G.clear=function(){go.X();return oc.call(this)};
 go.r=function(){or();go.X()};
 return'on'
-})
+}
