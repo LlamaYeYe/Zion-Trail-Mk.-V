@@ -2,16 +2,18 @@
 
 An *Oregon Trail*-style survival game for the Pip-Boy 3000 Mk V, set in the Fallout world. Unofficial fan project.
 
+> **v1.0.0.** This is the Pip-Boy 3000 Mk V version of the 3000a game. It has been run on the author's Pip-Boy 3000 Mk V, but the latest changes (the colours matched to the Pip-Boy's own palette, no blank screen while a scene loads) are **not confirmed on the device yet**, so the first run may need a round of fixes. It needs about 10 KB of free Storage on the first start (see Notes). If it crashes, or the colours look wrong, please open an issue and attach `MEM.LOG`, `ZNAT.LOG`, the Pip-Boy's console log and, if you can, a photo of the screen.
+
 ## Info
 
-|                           |                                                                                                                    |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| **Name**                  | Zion Trail                                                                                                         |
-| **Version**               | 1.0.0                                                                                                              |
-| **Author**                | LlamaYeYe                                                                                                          |
-| **Device**                | Pip-Boy 3000 Mk V (Fallout TV edition)                                                                             |
-| **Pip-Boy 3000a version** | [Zion-Trail-3000a](https://github.com/LlamaYeYe/Zion-Trail-3000a)                                                  |
-| **Website(s)**            | [Pip-Boy](https://www.Pip-Boy.com), [Pip-Boy 3000 Mk V Apps](https://github.com/CodyTolene/pip-boy-3000-mk-v-apps) |
+|                               |                                                                                                                    |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| **Name**                      | Zion Trail                                                                                                         |
+| **Version**                   | v1.0.0                                                                                                             |
+| **Author**                    | LlamaYeYe                                                                                                          |
+| **Device**                    | Pip-Boy 3000 Mk V (the Fallout TV series Pip-Boy)                                                                  |
+| **Pip-Boy 3000a version**     | [Zion-Trail-3000a](https://github.com/LlamaYeYe/Zion-Trail-3000a)                                                  |
+| **Website(s)**                | [Pip-Boy](https://www.Pip-Boy.com)                                                                                 |
 
 ## Description
 
@@ -24,20 +26,18 @@ Inspired by the classic 1990 DOS game *The Oregon Trail*. Lead your party 2,000 
 
 ## Controls
 
-| Input                  | Action                                                                                                                                                      |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Left wheel (rotate)    | Moves the cursor up and down. In the Narrows it steers the raft between the three lanes.                                                                    |
-| Left wheel (press)     | Picks the highlighted item. On the trail it stops the cart and opens the trail menu. While the text of a page is still typing out, it shows the rest first. |
-| Left wheel (hold 2 s)  | Leaves the game.                                                                                                                                            |
-| Right wheel (rotate)   | Scrolls lists, turns pages and changes values (shop amounts).                                                                                               |
-| Top-right torch button | Not used by the game: it stays the Pip-Boy's own flashlight button.                                                                                         |
-| Power button           | Sleeps the Pip-Boy. The game lets go of the screen and controls first.                                                                                      |
+| Input                   | Action                                                                                                                                                      |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Left wheel (turn)       | Moves the cursor up and down. In the Narrows it steers the raft between the three lanes.                                                                    |
+| Left wheel (press)      | Picks the highlighted item. On the trail it stops the cart and opens the trail menu. While the text of a page is still typing out, it shows the rest first. |
+| Right wheel (turn)      | Scrolls lists, turns pages and changes values (shop amounts).                                                                                               |
+| Hold left wheel (2 s)   | Leave the game; the power button does the same. The game lets go of the screen and controls first.                                                          |
 
 The main menu has **Game Mechanics and Control Functions**, 16 short pages that explain the controls and how the game works.
 
 ## Notes
 
-- **Install:** download the release zip for your Pip-Boy and unzip it onto the SD card. It is already laid out for the card: it holds the `APPINFO` and `USER` folders, which merge with the folders already there.
+- **Install:** download the release zip and unzip it onto the SD card. It is already laid out for the card: it holds the `APPINFO` and `USER` folders, which merge with the folders already there. Zion Trail then shows in the Apps list. If an older Zion Trail is on the card, delete its `USER/ZION_TRAIL` folder first so no old file is left. After a restart of the Pip-Boy, start Zion Trail first: the Pip-Boy has less free memory after every app it has run.
 - **Pip-Boy 3000a:** the 3000a version has its own repository, linked above.
 - **Bugs and feedback:** please open an issue on GitHub.
 - The leader sets your caps and your score: Calloway the Trader (1,200 caps), Tilly Torque the Mechanic (800 caps, score x2) or Magpie the Scavenger (500 caps, score x3). Less money is harder and scores more.
@@ -49,17 +49,19 @@ The main menu has **Game Mechanics and Control Functions**, 16 short pages that 
 - Weapons wear out and break in fights, and repair kits mend them. Eyebot never falls ill; only a fight can hurt it, and it heals only by resting or with scrap metal and electronics.
 - Music and sound effects play, and the Volume Adjustment entry on the main menu sets each one.
 - A trail cannot be saved: leaving ends the run. The top 10 scores are kept in the Hall of Zion, and after a run you can send your score to the online scoreboard with your phone (a QR code).
-- This repo is laid out like the SD card: the `APPINFO` folder, the launcher `USER/ziontrail.js` and the rest of the game in `USER/ZION_TRAIL/` (the release zip is laid out the same way). A screen that has to be read from the card says Loading... at the top for a moment the first time you reach it. If the game cannot start, the screen says why. The only file it writes is the small `ZNAT.LOG` (see Colour screen).
+- This repo is laid out like the SD card: the `APPINFO` folder and the `USER` folder, which holds the launcher `ziontrail.js` and `ZION_TRAIL/` with every game file directly in it (the release zip is laid out the same way). The picture is 400 x 300, centred on the 480 x 320 screen. A screen that has to be read from the card says Loading... at the top for a moment the first time you reach it.
+- The game needs about 3,800 free blocks of memory to start. With less, it says so on the screen and you can leave or try anyway. If a file is missing or damaged, the screen says so. It writes two small log files on the SD card: `ZNAT.LOG` (at every start, see Colour screen) and `MEM.LOG` (one line each time a screen loads; it is there to find memory problems in this version, and you can delete it at any time). On the first start it also copies three small files (about 9 KB in all: `zionnat`, `zionhyb` and `zionhd`) into the Pip-Boy's own Storage, so that code can run from flash instead of memory. It does this only when Storage has room, it never touches the Pip-Boy's own files and it never runs a Storage clean-up. If there is no room, `ZNAT.LOG` says so. Those three files stay in Storage until Storage is cleared.
 
 ## Colour screen
 
-The game draws its pictures in full colour, from the author's own colour art: every scene has its own colours, and so do the characters, animals and supply icons. The Pip-Boy's normal screen has four shades of one colour, so the game sends its picture to the LCD itself with a small piece of compiled C code, `ZNAT.BIN` (its source, `ZNAT.c`, is in this repo). It writes the LCD directly, never touches the LCD timing register and never writes to flash. The text, frames and menus are green; to change those four colours, put four colours of 6 hex digits, one a line, in a file `ZUI.TXT` next to `ZNAT.BIN` (the first one is the background).
+The game draws its pictures in full colour, from the author's own colour art: every scene has its own colours, and so do the characters, animals and supply icons. The Pip-Boy's normal screen has four shades of one colour (your theme colour), so the game sends its picture to the LCD itself with a small piece of compiled C code, `ZNAT.BIN` (its source, `ZNAT.c`, is in this repo). It writes the LCD directly, never touches the LCD timing register, and the only things it puts in flash are the three small Storage files described in Notes. The text, frames and menus use your Pip-Boy's own colour: the game reads the palette the Pip-Boy is using (`g.theme`), so a green, amber or blue Pip-Boy looks right, and the four levels are the same ones the Pip-Boy's own screen uses (the odd lines a little darker, like the Pip-Boy's scan lines). If the game cannot read it, it uses the Pip-Boy's own green. to change those four colours, put four colours of 6 hex digits, one a line, in a file `ZUI.TXT` next to `ZNAT.BIN` (the first one is the background).
 
+- **Loading a scene:** while a big new picture is read from the card, the game draws it from the top down. On the 3000a the screen goes blank for that moment, but a switched-off display shows white on the Mk V, so the Mk V version has no blank screen: the display stays on and the scene draws in.
 - **ZNAT.LOG:** at every start the game writes `ZNAT.LOG` next to `ZNAT.BIN`. It says `C screen 4: on`, or `off` and the reason (not enough memory, `ZNAT.BIN` missing and so on). When it is off, the game uses the Pip-Boy's own screen and still plays.
 - **If the Pip-Boy froze or restarted** while the game was starting, `ZNAT.TRY` stays on the card and the game keeps the Pip-Boy's own screen until you delete `ZNAT.TRY`.
 - **To turn the colour off for good,** delete `ZNAT.BIN`.
-- **Memory:** the colour screen needs about 1,280 free blocks of memory at the start of the game.
-- **Tested on:** a PC with the compiled call replaced by a checker. It has not been confirmed on a real Pip-Boy 3000 Mk V yet, and the Mk V's LCD is not known to be the same as the 3000a's.
+- **Memory:** the colour screen needs about 850 free blocks of memory at the start of the game. If it cannot start, the note under the menu rows says why (for example `memory 800 of 853`); a restart of the Pip-Boy, then this game first, usually fixes it.
+- **Tested on:** the author's Pip-Boy 3000 Mk V (earlier builds of this version) and a PC stand-in (every picture drawn and compared with its stored data, the colour table checked field by field, many random plays, the colour levels checked against several Pip-Boy themes, low memory and full Storage). The latest changes are not confirmed on the device yet. The 3000a version has run on a real Pip-Boy 3000a (`ZNAT.LOG` said `C screen 4: on` and the colours showed).
 
 ## Sound Effects
 
@@ -96,4 +98,4 @@ The music and the Pixabay sound effects listed under Other audio are not covered
 
 ## Disclaimer
 
-Zion Trail is an unofficial, non-commercial fan project. Fallout, Pip-Boy, Stimpak, RadAway and related names are trademarks of Bethesda Softworks and ZeniMax Media. The Pip-Boy 3000 Mk V hardware is made by The Wand Company. This project is not affiliated with, endorsed by or sponsored by Bethesda, ZeniMax, The Wand Company or the owners of *The Oregon Trail*.
+Zion Trail is an unofficial, non-commercial fan project. Fallout, Pip-Boy, Stimpak, RadAway and related names are trademarks of Bethesda Softworks and ZeniMax Media. The Pip-Boy 3000 Mk V hardware (the Fallout TV series Pip-Boy) is made by The Wand Company. This project is not affiliated with, endorsed by or sponsored by Bethesda, ZeniMax, The Wand Company or the owners of *The Oregon Trail*.
